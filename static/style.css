@@ -1,0 +1,84 @@
+/* General page setup */
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: darkgreen; /* casino table feel */
+    color: white;
+    margin: 0;
+    padding: 0;
+}
+
+/* Centered table container */
+.table {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Headings */
+h1 {
+    margin-bottom: 20px;
+    font-size: 2.5em;
+    text-shadow: 2px 2px black;
+}
+h2 {
+    margin: 10px 0;
+    font-size: 1.5em;
+}
+
+/* Card styling */
+.hand {
+    margin: 15px 0;
+}
+.card {
+    display: inline-block;
+    margin: 5px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid #222;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+    background: white;
+}
+.card img {
+    display: block;
+    width: 90px;  /* card size */
+    height: auto;
+}
+
+/* Default button style */
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    background: gold;
+    color: black;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.2s ease;
+}
+button:hover {
+    background: orange;
+    transform: scale(1.05);
+}
+
+/* Special style for "New Game" button */
+button.new-game {
+    background: limegreen;
+    color: white;
+}
+button.new-game:hover {
+    background: darkgreen;
+    transform: scale(1.08);
+}
+
+/* Section spacing */
+.dealer, .player {
+    margin-bottom: 25px;
+}
+.controls {
+    margin-top: 20px;
+}
+
+
+

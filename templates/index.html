@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blackjack</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="table">
+    <h1>Blackjack</h1>
+
+    <!-- Scoreboard -->
+    <div class="scoreboard">
+        <h2>Scoreboard</h2>
+        <p>Wins: {{ score.wins }}</p>
+        <p>Losses: {{ score.losses }}</p>
+        <p>Ties: {{ score.ties }}</p>
+    </div>
+
+    <!-- Dealer Section -->
+    <div class="dealer">
+        <h2>Dealer</h2>
+        <div class="hand dealer-hand">
+            {% for card in dealer %}
+                {% if loop.index == 2 and dealer_hidden %}
+                    <div class="card">
+                        <img src="{{ url_for('static', filename='cards/back.png') }}" alt="Hidden card">
+                    </div>
+                {% else %}
+                    <div class="card">
+                        <img src="{{ url_for('static', filename=card.image) }}" alt="{{ card.rank }} of {{ card.suit }}">
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+        <p>Total: {{ dealer_value }}</p>
+    </div>
+
+    <!-- Player Section -->
+    <div class="player">
+        <h2>Player</h2>
+
+        {% if player_hands|length == 1 %}
+            <!-- Normal single hand -->
+            <div class="hand">
+                {% for card in player_hands[0] %}
+                    <div class="card">
+                        <img src="{{ url_for('static', filename=card.image) }}" alt="{{ card.rank }} of {{ card.suit }}">
+                    </div>
+                {% endfor %}
+                <p>Total: {{ hand_values[0] }}</p>
+            </div>
+        {% else %}
+            <!-- Split hands -->
+            {% for hand in player_hands %}
+                <div class="hand">
+                    <h3>Hand {{ loop.index }}{% if loop.index0 == active_hand and not game_over %} (Active){% endif %}</h3>
+                    {% for card in hand %}
+                        <div class="card">
+                            <img src="{{ url_for('static', filename=card.image) }}" alt="{{ card.rank }} of {{ card.suit }}">
+                        </div>
+                    {% endfor %}
+                    <p>Total: {{ hand_values[loop.index0] }}</p>
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+        {% if blackjack_message %}
+            <h2>{{ blackjack_message }}</h2>
+            <a href="{{ url_for('playagain') }}"><button>Play Again</button></a>
+            <a href="{{ url_for('reset') }}"><button class="new-game">New Game</button></a>
+        {% elif not game_over %}
+            <a href="{{ url_for('hit') }}"><button>Hit</button></a>
+            <a href="{{ url_for('stand') }}"><button>Stand</button></a>
+            {% if can_split %}
+                <a href="{{ url_for('split') }}"><button>Split</button></a>
+            {% endif %}
+            <a href="{{ url_for('reset') }}"><button class="new-game">New Game</button></a>
+        {% else %}
+            <h2>Game Over</h2>
+            {% for result in results %}
+                <p>{{ result }}</p>
+            {% endfor %}
+            <a href="{{ url_for('playagain') }}"><button>Play Again</button></a>
+            <a href="{{ url_for('reset') }}"><button class="new-game">New Game</button></a>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
+
+
+
